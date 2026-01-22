@@ -1,6 +1,8 @@
 import os
 import requests
-import rsa
+from cryptography.hazmat.primitives import hashes, serialization
+from cryptography.hazmat.primitives.asymmetric import padding
+from cryptography.exceptions import InvalidSignature
 import jwt
 import dateutil.parser
 import bleach
@@ -16,11 +18,12 @@ class MetadataCrawler:
         return response.json()
 
     def verify_payload(self, message, signature_hex, pub_key_pem):
-        pub_key = rsa.PublicKey.load_pkcs1(pub_key_pem.encode())
+        pub_key = serialization.load_pem_public_key(pub_key_pem.encode())
         signature = bytes.fromhex(signature_hex)
         try:
-            return rsa.verify(message.encode(), signature, pub_key)
-        except rsa.VerificationError:
+            pub_key.verify(signature, message.encode(), padding.PKCS1v15(), hashes.SHA256())
+            return True
+        except InvalidSignature:
             return False
 
     def process_token(self, token, secret):
