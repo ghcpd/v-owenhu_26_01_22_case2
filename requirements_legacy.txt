@@ -1,0 +1,8 @@
+# Requirements for vulnerable/legacy version (input_backup.py)
+# These are the insecure dependencies with known vulnerabilities
+
+rsa==4.7.2
+PyJWT==2.3.0
+bleach==5.0.1
+requests==2.27.1
+python-dateutil==2.8.1

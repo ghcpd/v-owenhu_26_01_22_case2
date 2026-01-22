@@ -1,0 +1,27 @@
+{
+  "timestamp": "2026-01-22T14:07:47.815914",
+  "platform": "Windows",
+  "total_tests": 2,
+  "passed": 2,
+  "failed": 0,
+  "results": [
+    {
+      "file": "input_backup.py",
+      "description": "Legacy version with vulnerable dependencies",
+      "command": "D:\\Bug Bash\\API\\case_26_01_22\\Claude-sonnet-4.5\\v-owenhu_26_01_22_case2\\.venv\\Scripts\\python.exe input_backup.py",
+      "exit_code": 0,
+      "duration": 0.653556,
+      "passed": true,
+      "timestamp": "2026-01-22T14:07:46.579631"
+    },
+    {
+      "file": "input.py",
+      "description": "Secured version with hardened dependencies",
+      "command": "D:\\Bug Bash\\API\\case_26_01_22\\Claude-sonnet-4.5\\v-owenhu_26_01_22_case2\\.venv\\Scripts\\python.exe input.py",
+      "exit_code": 0,
+      "duration": 0.558527,
+      "passed": true,
+      "timestamp": "2026-01-22T14:07:47.242363"
+    }
+  ]
+}

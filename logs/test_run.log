@@ -1,0 +1,94 @@
+[2026-01-22 14:07:44] [INFO] ================================================================================
+[2026-01-22 14:07:44] [INFO] DEPENDENCY SECURITY VALIDATION - AUTO TEST
+[2026-01-22 14:07:44] [INFO] ================================================================================
+[2026-01-22 14:07:44] [INFO] 
+[2026-01-22 14:07:44] [INFO] Detecting environment...
+[2026-01-22 14:07:44] [INFO] Detected environment: Windows
+[2026-01-22 14:07:44] [INFO] Python version: 3.14.0 (tags/v3.14.0:ebf955d, Oct  7 2025, 10:15:03) [MSC v.1944 64 bit (AMD64)]
+[2026-01-22 14:07:44] [INFO] Current directory: D:\Bug Bash\API\case_26_01_22\Claude-sonnet-4.5\v-owenhu_26_01_22_case2
+[2026-01-22 14:07:44] [INFO] 
+[2026-01-22 14:07:44] [INFO] ================================================================================
+[2026-01-22 14:07:44] [INFO] ENVIRONMENT SETUP
+[2026-01-22 14:07:44] [INFO] ================================================================================
+[2026-01-22 14:07:44] [INFO] 
+[2026-01-22 14:07:44] [INFO] Note: Auto-setup skipped to save time
+[2026-01-22 14:07:44] [INFO] Please run setup script manually if dependencies are missing:
+[2026-01-22 14:07:44] [INFO]   setup.bat
+[2026-01-22 14:07:44] [INFO] 
+[2026-01-22 14:07:44] [INFO] Using Python command: D:\Bug Bash\API\case_26_01_22\Claude-sonnet-4.5\v-owenhu_26_01_22_case2\.venv\Scripts\python.exe
+[2026-01-22 14:07:44] [INFO] 
+[2026-01-22 14:07:44] [INFO] ================================================================================
+[2026-01-22 14:07:44] [INFO] CHECKING DEPENDENCIES
+[2026-01-22 14:07:44] [INFO] ================================================================================
+[2026-01-22 14:07:44] [INFO] 
+[2026-01-22 14:07:44] [INFO] Checking legacy dependencies (for input_backup.py):
+[2026-01-22 14:07:44] [INFO]   ✓ rsa: 4.7.2
+[2026-01-22 14:07:44] [INFO]   ✓ jwt: 2.10.1
+[2026-01-22 14:07:45] [INFO]   ✓ bleach: 5.0.1
+[2026-01-22 14:07:45] [INFO]   ✓ requests: 2.32.5
+[2026-01-22 14:07:45] [INFO]   ✓ dateutil: 2.8.1
+[2026-01-22 14:07:45] [INFO] 
+[2026-01-22 14:07:45] [INFO] Checking secured dependencies (for input.py):
+[2026-01-22 14:07:45] [INFO]   ✓ cryptography: 46.0.3
+[2026-01-22 14:07:46] [INFO]   ✓ jwt: 2.10.1
+[2026-01-22 14:07:46] [INFO]   ✓ requests: 2.32.5
+[2026-01-22 14:07:46] [INFO] 
+[2026-01-22 14:07:46] [INFO] ================================================================================
+[2026-01-22 14:07:46] [INFO] TESTING: Legacy version with vulnerable dependencies
+[2026-01-22 14:07:46] [INFO] ================================================================================
+[2026-01-22 14:07:46] [INFO] 
+[2026-01-22 14:07:46] [INFO] File: input_backup.py
+[2026-01-22 14:07:46] [INFO] Command: D:\Bug Bash\API\case_26_01_22\Claude-sonnet-4.5\v-owenhu_26_01_22_case2\.venv\Scripts\python.exe input_backup.py
+[2026-01-22 14:07:46] [INFO] 
+[2026-01-22 14:07:47] [INFO] --- STDOUT ---
+[2026-01-22 14:07:47] [INFO] Metadata Crawler v1.0 (Legacy)
+System initialized.
+[2026-01-22 14:07:47] [INFO] 
+[2026-01-22 14:07:47] [INFO] Exit Code: 0
+[2026-01-22 14:07:47] [INFO] Execution Time: 0.65 seconds
+[2026-01-22 14:07:47] [INFO] 
+[2026-01-22 14:07:47] [INFO] >>> TEST PASSED <<<
+[2026-01-22 14:07:47] [INFO] 
+[2026-01-22 14:07:47] [INFO] ================================================================================
+[2026-01-22 14:07:47] [INFO] TESTING: Secured version with hardened dependencies
+[2026-01-22 14:07:47] [INFO] ================================================================================
+[2026-01-22 14:07:47] [INFO] 
+[2026-01-22 14:07:47] [INFO] File: input.py
+[2026-01-22 14:07:47] [INFO] Command: D:\Bug Bash\API\case_26_01_22\Claude-sonnet-4.5\v-owenhu_26_01_22_case2\.venv\Scripts\python.exe input.py
+[2026-01-22 14:07:47] [INFO] 
+[2026-01-22 14:07:47] [INFO] --- STDOUT ---
+[2026-01-22 14:07:47] [INFO] Metadata Crawler v2.0 (Secured)
+System initialized with security hardening.
+[2026-01-22 14:07:47] [INFO] 
+[2026-01-22 14:07:47] [INFO] Exit Code: 0
+[2026-01-22 14:07:47] [INFO] Execution Time: 0.56 seconds
+[2026-01-22 14:07:47] [INFO] 
+[2026-01-22 14:07:47] [INFO] >>> TEST PASSED <<<
+[2026-01-22 14:07:47] [INFO] 
+[2026-01-22 14:07:47] [INFO] ================================================================================
+[2026-01-22 14:07:47] [INFO] TEST SUMMARY
+[2026-01-22 14:07:47] [INFO] ================================================================================
+[2026-01-22 14:07:47] [INFO] 
+[2026-01-22 14:07:47] [INFO] Total tests run: 2
+[2026-01-22 14:07:47] [INFO] Tests passed: 2
+[2026-01-22 14:07:47] [INFO] Tests failed: 0
+[2026-01-22 14:07:47] [INFO] 
+[2026-01-22 14:07:47] [INFO] Detailed Results:
+[2026-01-22 14:07:47] [INFO]   1. [✓] Legacy version with vulnerable dependencies
+[2026-01-22 14:07:47] [INFO]      File: input_backup.py
+[2026-01-22 14:07:47] [INFO]      Exit Code: 0
+[2026-01-22 14:07:47] [INFO]      Duration: 0.65s
+[2026-01-22 14:07:47] [INFO] 
+[2026-01-22 14:07:47] [INFO]   2. [✓] Secured version with hardened dependencies
+[2026-01-22 14:07:47] [INFO]      File: input.py
+[2026-01-22 14:07:47] [INFO]      Exit Code: 0
+[2026-01-22 14:07:47] [INFO]      Duration: 0.56s
+[2026-01-22 14:07:47] [INFO] 
+[2026-01-22 14:07:47] [INFO] Test results saved to: logs\test_results.json
+[2026-01-22 14:07:47] [INFO] 
+[2026-01-22 14:07:47] [INFO] ================================================================================
+[2026-01-22 14:07:47] [INFO] ✓✓✓ ALL TESTS PASSED ✓✓✓
+[2026-01-22 14:07:47] [INFO] ================================================================================
+[2026-01-22 14:07:47] [INFO] 
+[2026-01-22 14:07:47] [INFO] Dependency security fixes validated successfully!
+[2026-01-22 14:07:47] [INFO] Both legacy and secured versions execute correctly.

@@ -1,0 +1,13 @@
+# Requirements for secured version (input.py)
+# Updated dependencies with security fixes
+
+# Cryptography library - secure replacement for python-rsa
+cryptography>=42.0.0
+
+# Latest PyJWT with security patches
+PyJWT>=2.8.0
+
+# Updated requests library
+requests>=2.31.0
+
+# Note: bleach and python-dateutil have been removed and replaced with stdlib

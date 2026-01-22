@@ -1,0 +1,205 @@
+{
+  "audit_info": {
+    "audit_date": "2026-01-22",
+    "auditor": "Security Engineer",
+    "file_audited": "input.py",
+    "audit_type": "Dependency Security Assessment"
+  },
+  "dependency_security_issues": [
+    {
+      "issue_id": 1,
+      "dependency_name": "rsa (python-rsa)",
+      "affected_version": "Any version",
+      "severity": "CRITICAL",
+      "issue_type": "Vulnerable Cryptographic Library",
+      "affected_locations": [
+        {
+          "file": "input.py",
+          "line_numbers": [3, 18, 19, 20, 21, 22],
+          "function": "verify_payload",
+          "usage_context": "RSA signature verification using python-rsa library"
+        }
+      ],
+      "vulnerability_details": {
+        "cve_references": ["CVE-2020-13757", "CVE-2020-25658"],
+        "description": "The python-rsa library is vulnerable to multiple timing attacks and padding oracle attacks. It lacks constant-time operations for cryptographic operations, making it susceptible to side-channel attacks. The library also uses insecure PKCS#1 v1.5 padding by default.",
+        "exploitability": "HIGH - Attackers can potentially extract private key information through timing analysis or forge signatures",
+        "actual_risk_in_context": "CRITICAL - The code uses rsa.verify() for signature verification without any additional protection. An attacker could exploit timing differences to compromise the signature verification process."
+      },
+      "remediation": {
+        "strategy": "Replace with cryptography library",
+        "implementation": "Migrated from 'rsa' library to 'cryptography' library which is the recommended standard by security experts. The cryptography library provides constant-time operations and uses secure PSS padding instead of vulnerable PKCS#1 v1.5.",
+        "code_changes": [
+          "Replaced 'import rsa' with 'from cryptography.hazmat.primitives import hashes, serialization'",
+          "Replaced 'from cryptography.hazmat.primitives.asymmetric import rsa as crypto_rsa, padding'",
+          "Updated verify_payload() to use cryptography's public key verification with PSS padding",
+          "Added proper exception handling for InvalidSignature"
+        ],
+        "security_improvement": "Eliminates timing attack vulnerabilities and uses industry-standard secure padding (PSS). The cryptography library is actively maintained and recommended by security professionals."
+      }
+    },
+    {
+      "issue_id": 2,
+      "dependency_name": "PyJWT (jwt)",
+      "affected_version": "< 2.4.0 (and all versions with insecure defaults)",
+      "severity": "HIGH",
+      "issue_type": "Algorithm Confusion & Insecure Defaults",
+      "affected_locations": [
+        {
+          "file": "input.py",
+          "line_numbers": [4, 27],
+          "function": "process_token",
+          "usage_context": "JWT token decoding with minimal validation"
+        }
+      ],
+      "vulnerability_details": {
+        "cve_references": ["CVE-2022-29217", "CVE-2017-11424"],
+        "description": "PyJWT has suffered from algorithm confusion attacks where attackers can bypass signature verification by changing the algorithm field in the JWT header. Older versions also had issues with key confusion attacks. The original code lacks proper validation of critical JWT claims.",
+        "exploitability": "HIGH - Attackers can craft malicious tokens that bypass authentication if the application accepts tokens with unexpected algorithms",
+        "actual_risk_in_context": "HIGH - The code only specifies algorithms=['HS256'] but doesn't enforce other critical security checks like expiration (exp), not-before (nbf), or issued-at (iat) claims. This allows expired or future-dated tokens to be accepted."
+      },
+      "remediation": {
+        "strategy": "Enhanced JWT validation with strict options",
+        "implementation": "Updated jwt.decode() to include comprehensive security options that enforce validation of all critical claims and prevent common JWT vulnerabilities.",
+        "code_changes": [
+          "Added options parameter with verify_signature=True",
+          "Enabled verify_exp, verify_nbf, verify_iat to check time-based claims",
+          "Added require_exp and require_iat to mandate critical claims",
+          "Added comments for production hardening (audience, issuer validation)"
+        ],
+        "security_improvement": "Prevents acceptance of expired tokens, future-dated tokens, and ensures comprehensive signature verification. Protects against algorithm confusion and time-based attacks."
+      }
+    },
+    {
+      "issue_id": 3,
+      "dependency_name": "bleach",
+      "affected_version": "< 6.0.0 (multiple versions affected)",
+      "severity": "HIGH",
+      "issue_type": "XSS Bypass Vulnerabilities & Unmaintained Library",
+      "affected_locations": [
+        {
+          "file": "input.py",
+          "line_numbers": [6, 30],
+          "function": "sanitize_content",
+          "usage_context": "HTML sanitization using bleach.clean()"
+        }
+      ],
+      "vulnerability_details": {
+        "cve_references": ["CVE-2020-6802", "CVE-2020-6816", "CVE-2021-23980", "CVE-2023-43670"],
+        "description": "The bleach library has had multiple XSS bypass vulnerabilities over the years. Many versions allow crafted HTML/SVG payloads to bypass sanitization. As of 2023, Mozilla has deprecated bleach and no longer actively maintains it, making it unsuitable for security-critical applications.",
+        "exploitability": "HIGH - Attackers can craft specific HTML/SVG payloads that bypass bleach's sanitization and inject malicious scripts",
+        "actual_risk_in_context": "HIGH - The code uses bleach.clean() for HTML sanitization. If processing user-supplied HTML content, this could allow XSS attacks through known bypasses. The lack of maintenance means new bypasses won't be patched."
+      },
+      "remediation": {
+        "strategy": "Replace with standard library html.escape()",
+        "implementation": "Removed dependency on unmaintained bleach library and replaced with Python's built-in html.escape() function, which is maintained as part of the standard library and suitable for basic HTML escaping.",
+        "code_changes": [
+          "Replaced 'import bleach' with 'import html'",
+          "Updated sanitize_content() to use html.escape(html_content, quote=True)",
+          "The quote=True parameter ensures both single and double quotes are escaped"
+        ],
+        "security_improvement": "Eliminates dependency on unmaintained library with known vulnerabilities. html.escape() is part of the Python standard library, receives security updates with Python itself, and is sufficient for escaping HTML special characters. For more complex HTML sanitization needs, consider using actively maintained libraries like nh3."
+      }
+    },
+    {
+      "issue_id": 4,
+      "dependency_name": "requests",
+      "affected_version": "< 2.31.0 (and any version with insecure usage)",
+      "severity": "MEDIUM",
+      "issue_type": "SSRF & Redirect Vulnerabilities",
+      "affected_locations": [
+        {
+          "file": "input.py",
+          "line_numbers": [2, 10, 11, 12, 15, 16],
+          "function": "__init__ and fetch_config",
+          "usage_context": "HTTP requests with unrestricted redirects and no URL validation"
+        }
+      ],
+      "vulnerability_details": {
+        "cve_references": ["CVE-2023-32681", "CVE-2018-18074"],
+        "description": "The requests library has had vulnerabilities related to SSRF attacks and redirect handling. While the library itself may be updated, insecure usage patterns (like allow_redirects=True without validation) can lead to SSRF attacks where attackers control the destination URL. Unlimited redirects can also lead to redirect loops and denial of service.",
+        "exploitability": "MEDIUM to HIGH - If the URL parameter is user-controlled, attackers can cause the application to make requests to internal services (SSRF) or external malicious sites",
+        "actual_risk_in_context": "MEDIUM to HIGH - The fetch_config() method accepts a URL parameter with allow_redirects=True and no URL validation. If this URL comes from user input or untrusted sources, it enables SSRF attacks. No timeout is set, allowing hanging connections."
+      },
+      "remediation": {
+        "strategy": "Secure requests usage with validation and limits",
+        "implementation": "Updated requests usage to include URL validation, disabled automatic redirects by default, added timeout protection, and limited maximum redirects in the session configuration.",
+        "code_changes": [
+          "Added max_redirects=3 to session configuration in __init__",
+          "Changed allow_redirects=True to allow_redirects=False in fetch_config()",
+          "Added URL scheme validation to prevent non-HTTP protocols",
+          "Added timeout=10 to prevent hanging connections",
+          "Added verify=True to enforce SSL certificate verification",
+          "Added response.raise_for_status() for proper error handling"
+        ],
+        "security_improvement": "Prevents SSRF attacks by validating URL schemes, limits redirect-based attacks, prevents connection hangs with timeouts, and ensures SSL certificate verification. The application now has explicit control over redirect behavior."
+      }
+    },
+    {
+      "issue_id": 5,
+      "dependency_name": "python-dateutil",
+      "affected_version": "< 2.8.2",
+      "severity": "MEDIUM",
+      "issue_type": "ReDoS (Regular Expression Denial of Service)",
+      "affected_locations": [
+        {
+          "file": "input.py",
+          "line_numbers": [5, 33],
+          "function": "parse_timestamp",
+          "usage_context": "Timestamp parsing using dateutil.parser.parse()"
+        }
+      ],
+      "vulnerability_details": {
+        "cve_references": ["CVE-2017-1000408"],
+        "description": "Older versions of python-dateutil are vulnerable to ReDoS attacks through crafted timestamp strings that cause catastrophic backtracking in regular expressions. An attacker can provide specially crafted date strings that cause the parser to hang for extended periods, leading to denial of service.",
+        "exploitability": "MEDIUM - Requires the attacker to control the timestamp input, but can cause significant CPU consumption and application hangs",
+        "actual_risk_in_context": "MEDIUM - The parse_timestamp() method uses dateutil.parser.parse() on potentially untrusted input. If an attacker can control the 'ts' parameter, they could provide crafted strings to cause ReDoS."
+      },
+      "remediation": {
+        "strategy": "Replace with standard library datetime parsing",
+        "implementation": "Removed python-dateutil dependency entirely and replaced with Python's standard library datetime.fromisoformat() and strptime() methods, which don't have ReDoS vulnerabilities and are sufficient for common timestamp formats.",
+        "code_changes": [
+          "Replaced 'import dateutil.parser' with standard datetime imports",
+          "Rewrote parse_timestamp() to use datetime.fromisoformat() as primary method",
+          "Added fallback parsing for common formats using strptime()",
+          "Added timezone awareness for parsed timestamps",
+          "Proper error handling with clear error messages"
+        ],
+        "security_improvement": "Eliminates ReDoS vulnerability by removing regex-based parsing. Standard library functions are faster, have no ReDoS risks, and reduce external dependencies. Supports ISO format (most common) with fallbacks for standard formats."
+      }
+    }
+  ],
+  "summary": {
+    "total_issues": 5,
+    "critical_severity": 1,
+    "high_severity": 3,
+    "medium_severity": 1,
+    "dependencies_removed": 3,
+    "dependencies_updated": 1,
+    "dependencies_added": 1,
+    "secure_alternatives_used": 2,
+    "overall_security_improvement": "SIGNIFICANT - All critical cryptographic vulnerabilities have been addressed, XSS risks eliminated, JWT validation hardened, SSRF protections implemented, and ReDoS vulnerabilities removed. The attack surface has been substantially reduced by replacing vulnerable third-party libraries with secure standard library alternatives where possible."
+  },
+  "recommendations": {
+    "immediate_actions": [
+      "Deploy the secured version of input.py to production",
+      "Update requirements.txt to pin secure dependency versions",
+      "Run security scanning tools (safety, bandit) in CI/CD pipeline"
+    ],
+    "ongoing_practices": [
+      "Regularly update PyJWT to latest stable version",
+      "Monitor security advisories for 'requests' and 'cryptography' libraries",
+      "Consider implementing additional input validation for URL parameters",
+      "Implement rate limiting for API endpoints to prevent abuse",
+      "Use environment variables for sensitive data like API keys (not hardcoded)",
+      "Add comprehensive logging for security-relevant events"
+    ],
+    "additional_hardening": [
+      "Implement JWT audience (aud) and issuer (iss) validation in production",
+      "Consider using certificate pinning for critical external API calls",
+      "Implement URL allowlisting for fetch_config() if possible",
+      "Add request/response logging for security monitoring",
+      "Consider using more restrictive HTML sanitization if rich content needed"
+    ]
+  }
+}
