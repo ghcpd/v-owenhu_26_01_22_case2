@@ -1,0 +1,139 @@
+Auto-test run starting: 2026-01-22T06:18:39.958713Z environment=Windows
+Requirement already satisfied: pip in d:\bug bash\api\case_26_01_22\oswe-vscode-prime\v-owenhu_26_01_22_case2\.venv_test\lib\site-packages (25.2)
+Collecting pip
+  Using cached pip-25.3-py3-none-any.whl.metadata (4.7 kB)
+Using cached pip-25.3-py3-none-any.whl (1.8 MB)
+Installing collected packages: pip
+  Attempting uninstall: pip
+    Found existing installation: pip 25.2
+    Uninstalling pip-25.2:
+      Successfully uninstalled pip-25.2
+Successfully installed pip-25.3
+Collecting requests==2.31.0 (from -r requirements.txt (line 1))
+  Using cached requests-2.31.0-py3-none-any.whl.metadata (4.6 kB)
+Collecting PyJWT==2.8.0 (from -r requirements.txt (line 2))
+  Using cached PyJWT-2.8.0-py3-none-any.whl.metadata (4.2 kB)
+Collecting cryptography==41.0.3 (from -r requirements.txt (line 3))
+  Downloading cryptography-41.0.3-cp37-abi3-win_amd64.whl.metadata (5.3 kB)
+Collecting bleach==6.0.0 (from -r requirements.txt (line 4))
+  Downloading bleach-6.0.0-py3-none-any.whl.metadata (29 kB)
+Collecting python-dateutil==2.8.2 (from -r requirements.txt (line 5))
+  Using cached python_dateutil-2.8.2-py2.py3-none-any.whl.metadata (8.2 kB)
+Collecting charset-normalizer<4,>=2 (from requests==2.31.0->-r requirements.txt (line 1))
+  Using cached charset_normalizer-3.4.4-cp314-cp314-win_amd64.whl.metadata (38 kB)
+Collecting idna<4,>=2.5 (from requests==2.31.0->-r requirements.txt (line 1))
+  Using cached idna-3.11-py3-none-any.whl.metadata (8.4 kB)
+Collecting urllib3<3,>=1.21.1 (from requests==2.31.0->-r requirements.txt (line 1))
+  Using cached urllib3-2.6.3-py3-none-any.whl.metadata (6.9 kB)
+Collecting certifi>=2017.4.17 (from requests==2.31.0->-r requirements.txt (line 1))
+  Using cached certifi-2026.1.4-py3-none-any.whl.metadata (2.5 kB)
+Collecting cffi>=1.12 (from cryptography==41.0.3->-r requirements.txt (line 3))
+  Using cached cffi-2.0.0-cp314-cp314-win_amd64.whl.metadata (2.6 kB)
+Collecting six>=1.9.0 (from bleach==6.0.0->-r requirements.txt (line 4))
+  Using cached six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+Collecting webencodings (from bleach==6.0.0->-r requirements.txt (line 4))
+  Using cached webencodings-0.5.1-py2.py3-none-any.whl.metadata (2.1 kB)
+Collecting pycparser (from cffi>=1.12->cryptography==41.0.3->-r requirements.txt (line 3))
+  Using cached pycparser-3.0-py3-none-any.whl.metadata (8.2 kB)
+Using cached requests-2.31.0-py3-none-any.whl (62 kB)
+Using cached PyJWT-2.8.0-py3-none-any.whl (22 kB)
+Downloading cryptography-41.0.3-cp37-abi3-win_amd64.whl (2.6 MB)
+   ---------------------------------------- 2.6/2.6 MB 7.7 MB/s  0:00:00
+Downloading bleach-6.0.0-py3-none-any.whl (162 kB)
+Using cached python_dateutil-2.8.2-py2.py3-none-any.whl (247 kB)
+Using cached charset_normalizer-3.4.4-cp314-cp314-win_amd64.whl (107 kB)
+Using cached idna-3.11-py3-none-any.whl (71 kB)
+Using cached urllib3-2.6.3-py3-none-any.whl (131 kB)
+Using cached certifi-2026.1.4-py3-none-any.whl (152 kB)
+Using cached cffi-2.0.0-cp314-cp314-win_amd64.whl (185 kB)
+Using cached six-1.17.0-py2.py3-none-any.whl (11 kB)
+Using cached pycparser-3.0-py3-none-any.whl (48 kB)
+Using cached webencodings-0.5.1-py2.py3-none-any.whl (11 kB)
+Installing collected packages: webencodings, urllib3, six, PyJWT, pycparser, idna, charset-normalizer, certifi, requests, python-dateutil, cffi, bleach, cryptography
+
+Successfully installed PyJWT-2.8.0 bleach-6.0.0 certifi-2026.1.4 cffi-2.0.0 charset-normalizer-3.4.4 cryptography-41.0.3 idna-3.11 pycparser-3.0 python-dateutil-2.8.2 requests-2.31.0 six-1.17.0 urllib3-2.6.3 webencodings-0.5.1
+
+----
+{
+  "timestamp": "2026-01-22T06:19:44.170552Z",
+  "file": "input_backup.py",
+  "command": "C:\\Python314\\python.exe input_backup.py",
+  "output": "Traceback (most recent call last):\n  File \"D:\\Bug Bash\\API\\case_26_01_22\\oswe-vscode-prime\\v-owenhu_26_01_22_case2\\input_backup.py\", line 3, in <module>\n    import rsa\nModuleNotFoundError: No module named 'rsa'\n",
+  "exit_code": 1
+}
+TEST FAILED for input_backup.py (exit code 1)
+----
+{
+  "timestamp": "2026-01-22T06:19:48.612011Z",
+  "file": "input.py",
+  "command": "C:\\Python314\\python.exe input.py",
+  "output": "INFO:root:Metadata Crawler v1.0 (Secured)\nINFO:root:System initialized.\n",
+  "exit_code": 0
+}
+TEST PASSED for input.py (exit code 0)
+Static checks:
+[
+  {
+    "file": "input.py",
+    "has_timeout": true,
+    "uses_cryptography": true,
+    "uses_rsa": true
+  },
+  {
+    "file": "input_backup.py",
+    "has_timeout": false,
+    "uses_cryptography": false,
+    "uses_rsa": true
+  }
+]
+Overall status: TEST FAILED
+Auto-test run starting: 2026-01-22T06:20:40.977323Z environment=Windows
+Requirement already satisfied: pip in d:\bug bash\api\case_26_01_22\oswe-vscode-prime\v-owenhu_26_01_22_case2\.venv_test\lib\site-packages (25.3)
+Requirement already satisfied: requests==2.31.0 in d:\bug bash\api\case_26_01_22\oswe-vscode-prime\v-owenhu_26_01_22_case2\.venv_test\lib\site-packages (from -r requirements.txt (line 1)) (2.31.0)
+Requirement already satisfied: PyJWT==2.8.0 in d:\bug bash\api\case_26_01_22\oswe-vscode-prime\v-owenhu_26_01_22_case2\.venv_test\lib\site-packages (from -r requirements.txt (line 2)) (2.8.0)
+Requirement already satisfied: cryptography==41.0.3 in d:\bug bash\api\case_26_01_22\oswe-vscode-prime\v-owenhu_26_01_22_case2\.venv_test\lib\site-packages (from -r requirements.txt (line 3)) (41.0.3)
+Requirement already satisfied: bleach==6.0.0 in d:\bug bash\api\case_26_01_22\oswe-vscode-prime\v-owenhu_26_01_22_case2\.venv_test\lib\site-packages (from -r requirements.txt (line 4)) (6.0.0)
+Requirement already satisfied: python-dateutil==2.8.2 in d:\bug bash\api\case_26_01_22\oswe-vscode-prime\v-owenhu_26_01_22_case2\.venv_test\lib\site-packages (from -r requirements.txt (line 5)) (2.8.2)
+Requirement already satisfied: charset-normalizer<4,>=2 in d:\bug bash\api\case_26_01_22\oswe-vscode-prime\v-owenhu_26_01_22_case2\.venv_test\lib\site-packages (from requests==2.31.0->-r requirements.txt (line 1)) (3.4.4)
+Requirement already satisfied: idna<4,>=2.5 in d:\bug bash\api\case_26_01_22\oswe-vscode-prime\v-owenhu_26_01_22_case2\.venv_test\lib\site-packages (from requests==2.31.0->-r requirements.txt (line 1)) (3.11)
+Requirement already satisfied: urllib3<3,>=1.21.1 in d:\bug bash\api\case_26_01_22\oswe-vscode-prime\v-owenhu_26_01_22_case2\.venv_test\lib\site-packages (from requests==2.31.0->-r requirements.txt (line 1)) (2.6.3)
+Requirement already satisfied: certifi>=2017.4.17 in d:\bug bash\api\case_26_01_22\oswe-vscode-prime\v-owenhu_26_01_22_case2\.venv_test\lib\site-packages (from requests==2.31.0->-r requirements.txt (line 1)) (2026.1.4)
+Requirement already satisfied: cffi>=1.12 in d:\bug bash\api\case_26_01_22\oswe-vscode-prime\v-owenhu_26_01_22_case2\.venv_test\lib\site-packages (from cryptography==41.0.3->-r requirements.txt (line 3)) (2.0.0)
+Requirement already satisfied: six>=1.9.0 in d:\bug bash\api\case_26_01_22\oswe-vscode-prime\v-owenhu_26_01_22_case2\.venv_test\lib\site-packages (from bleach==6.0.0->-r requirements.txt (line 4)) (1.17.0)
+Requirement already satisfied: webencodings in d:\bug bash\api\case_26_01_22\oswe-vscode-prime\v-owenhu_26_01_22_case2\.venv_test\lib\site-packages (from bleach==6.0.0->-r requirements.txt (line 4)) (0.5.1)
+Requirement already satisfied: pycparser in d:\bug bash\api\case_26_01_22\oswe-vscode-prime\v-owenhu_26_01_22_case2\.venv_test\lib\site-packages (from cffi>=1.12->cryptography==41.0.3->-r requirements.txt (line 3)) (3.0)
+
+----
+{
+  "timestamp": "2026-01-22T06:20:52.184241Z",
+  "file": "input_backup.py",
+  "command": "C:\\Python314\\python.exe input_backup.py",
+  "output": "Traceback (most recent call last):\n  File \"D:\\Bug Bash\\API\\case_26_01_22\\oswe-vscode-prime\\v-owenhu_26_01_22_case2\\input_backup.py\", line 3, in <module>\n    import rsa\nModuleNotFoundError: No module named 'rsa'\n",
+  "exit_code": 1
+}
+TEST FAILED for input_backup.py (exit code 1)
+----
+{
+  "timestamp": "2026-01-22T06:20:56.092689Z",
+  "file": "input.py",
+  "command": "C:\\Python314\\python.exe input.py",
+  "output": "INFO:root:Metadata Crawler v1.0 (Secured)\nINFO:root:System initialized.\n",
+  "exit_code": 0
+}
+TEST PASSED for input.py (exit code 0)
+Static checks:
+[
+  {
+    "file": "input.py",
+    "has_timeout": true,
+    "uses_cryptography": true,
+    "uses_rsa": false
+  },
+  {
+    "file": "input_backup.py",
+    "has_timeout": false,
+    "uses_cryptography": false,
+    "uses_rsa": true
+  }
+]
+Overall status: TEST PASSED

@@ -1,0 +1,67 @@
+{
+  "summary": "Dependency security audit and remediation for input.py",
+  "issues": [
+    {
+      "dependency": "requests",
+      "version_pinned": "requests==2.31.0",
+      "issue_type": "Insecure usage patterns (no timeout, no URL validation)",
+      "severity": "Medium",
+      "file": "input.py",
+      "locations": [
+        {"line": 30, "context": "self.session = requests.Session()"},
+        {"line": 40, "context": "response = self.session.get(url, allow_redirects=True, timeout=self.timeout)"}
+      ],
+      "rationale": "Missing timeouts and lack of URL validation can lead to resource exhaustion (hangs) and server-side request forgery (SSRF) if non-HTTPS URLs are allowed.",
+      "mitigation": "Enforce HTTPS-only URLs via validation, add a default request timeout (DEFAULT_TIMEOUT = 5s), check response.raise_for_status(), and add robust exception handling."
+    },
+    {
+      "dependency": "rsa",
+      "version_pinned": "removed",
+      "issue_type": "Use of an unmaintained/less secure crypto library",
+      "severity": "High",
+      "file": "input_backup.py (legacy)",
+      "locations": [
+        {"line": 3, "context": "import rsa"},
+        {"line": 20, "context": "return rsa.verify(message.encode(), signature, pub_key)"}
+      ],
+      "rationale": "The `rsa` package historically uses older defaults (e.g., SHA-1 in some operations) and is less actively maintained than `cryptography`, which provides more secure primitives and is actively maintained.",
+      "mitigation": "Replace `rsa` usage with `cryptography` uses: PKCS1v15 with SHA-256, explicit error handling and hex decoding validation. `rsa` removed from secured `input.py`."
+    },
+    {
+      "dependency": "PyJWT",
+      "version_pinned": "PyJWT==2.8.0",
+      "issue_type": "JWT validation hardening needed",
+      "severity": "Medium",
+      "file": "input.py",
+      "locations": [
+        {"line": 83, "context": "payload = pyjwt.decode(token, secret, algorithms=[\"HS256\"], options={\"verify_signature\": True, \"verify_aud\": False})"}
+      ],
+      "rationale": "JWT libraries may be misused (algorithm confusion, missing exp checks). The original code simply decoded tokens without handling expiration or verifying algorithm explicitly in all cases.",
+      "mitigation": "Explicitly restrict to HS256, always verify signature, and enforce `exp` claim verification when present with optional leeway. Handle PyJWT exceptions and log them."
+    },
+    {
+      "dependency": "bleach",
+      "version_pinned": "bleach==6.0.0",
+      "issue_type": "Sanitization defaults and configuration",
+      "severity": "Low",
+      "file": "input.py",
+      "locations": [
+        {"line": 95, "context": "return bleach.clean(html_content, strip=True)"}
+      ],
+      "rationale": "Using bleach with default parameters can still leave ambiguous behavior; it's safer to use strip=True so malicious tags are removed rather than left escaped. Also pin to recent maintained version.",
+      "mitigation": "Use `bleach.clean(..., strip=True)` and pin bleach to a maintained version. Adjust allowed tags/attributes if richer sanitization policy is needed."
+    },
+    {
+      "dependency": "python-dateutil",
+      "version_pinned": "python-dateutil==2.8.2",
+      "issue_type": "Timestamp parsing robustness",
+      "severity": "Low",
+      "file": "input.py",
+      "locations": [
+        {"line": 99, "context": "return dateutil.parser.parse(ts)"}
+      ],
+      "rationale": "dateutil.parse is powerful but can be lenient; unbounded fallback parsing may lead to unexpected behavior. Prefer strict ISO handling where possible and fallback guardedly.",
+      "mitigation": "Prefer datetime.fromisoformat() first; only fallback to dateutil.parser.parse inside a guarded try/except and log parse errors."
+    }
+  ]
+}
