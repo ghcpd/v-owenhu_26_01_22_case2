@@ -1,0 +1,13 @@
+{
+  "dependency_security_fixes": [
+    {
+      "issue_type": "Use of deprecated and vulnerable library",
+      "severity": "High",
+      "affected_dependency": "rsa (unmaintained)",
+      "version": "Not specified (latest available)",
+      "affected_code_locations": "input.py, lines 3 and 17-22 (verify_payload method)",
+      "rationale": "The rsa library is deprecated, unmaintained, and has known security vulnerabilities including timing attacks that could allow attackers to forge signatures. Using it introduces a real security risk in cryptographic operations.",
+      "mitigation_strategy": "Replaced rsa with the cryptography library, which is actively maintained, secure, and provides proper RSA verification with explicit hash algorithms and padding schemes. This eliminates the vulnerability while maintaining functionality."
+    }
+  ]
+}
